@@ -14,10 +14,11 @@
 
 ## Mounting
 
-The `dsh-llm-antigravity-acp` package is installed into the DSH web profile
-from this fork at a pinned commit:
+The DSH web profile links `dsh-llm-antigravity-acp` from this checkout
+(`link:` install via `plugin_manager install_bundle <absolute dir>`):
 
-    github:escapeWu/dsh-plugin-bundle#<commit>&path:/dsh-llm-antigravity-acp
+    ~/workspace/dsh-plugin-dev/forks/dsh-plugin-bundle/dsh-llm-antigravity-acp
 
-To ship a new change: commit + push here, then `install_bundle` with the new
-commit hash. Rebase on upstream with `git fetch upstream && git rebase upstream/main`.
+DSH loads `lib/` directly, so after changing `src/` rebuild (`pnpm build`) or
+patch `lib/` to match, then reload with `set_plugin include:llm-antigravity-acp
+enabled: true`. Rebase on upstream with `git fetch upstream && git rebase upstream/main`.
