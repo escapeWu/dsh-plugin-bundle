@@ -41,7 +41,7 @@ function storedConfig(config: Config): Record<string, unknown> {
 }
 
 interface ImageStore {
-  readImageRequest(ref: unknown, target: { width: number; height: number; maxBytes: number }, signal?: AbortSignal): Promise<{ data: Uint8Array; mediaType: string }>
+  readImageRequest(ref: unknown, target: { width: number; height: number; maxImageBytes: number; imageTargetBytes: number }, signal?: AbortSignal): Promise<{ data: Uint8Array; mediaType: string }>
 }
 
 const REQUEST_IMAGE_MAX_BYTES = 7 * 1024 * 1024
@@ -202,7 +202,7 @@ export function apply(ctx: Context, config: Config): void {
     const store = attachments()
     if (store === undefined) return undefined
     const ref = block.attachment
-    const image = await store.readImageRequest(ref, { width: ref.width, height: ref.height, maxBytes: REQUEST_IMAGE_MAX_BYTES })
+    const image = await store.readImageRequest(ref, { width: ref.width, height: ref.height, maxImageBytes: REQUEST_IMAGE_MAX_BYTES, imageTargetBytes: REQUEST_IMAGE_MAX_BYTES })
     return { data: Buffer.from(image.data).toString('base64'), mimeType: image.mediaType }
   }
 
